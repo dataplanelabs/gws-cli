@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gws-cli"
+version = "0.1.0"
+description = "Read-only Google Workspace CLI for goclaw skill integration"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "dataplanelabs" }]
+dependencies = [
+    "google-api-python-client>=2.0",
+    "google-auth>=2.20",
+    "google-auth-oauthlib>=1.0",
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+gws = "gws_cli.cli:main"
+
+[tool.setuptools]
+packages = ["gws_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
